@@ -512,7 +512,7 @@ app.get("/privacy", (req, res) => {
 
 // Start the HTTP server
 app.listen(webPort, () => {
-  console.log(`Started web server on port ${webPort}\n`);
+  console.log(`Started web server!`);
 });
 
 // Listen for termination signals
