@@ -1,0 +1,27 @@
+# Example Docker Compose configuration for ImageShare
+
+# Setup guide: https://github.com/corbindavenport/imageshare/blob/main/doc/SETUP.md
+# More information on settings: https://github.com/corbindavenport/imageshare/blob/main/doc/SETTINGS.md
+
+services:
+  imageshare:
+    image: docker.io/corbindavenport/imageshare:latest
+    container_name: imageshare
+    restart: unless-stopped
+    # The first number is the port on the host, so ImageShare would be accessible from localhost:8080
+    ports: [ 8080:80 ]
+    environment:
+      # The file size limit for uploads, measured in Megabytes. This is the only setting that is required.
+      IMGSHARE_UPLOAD_LIMIT: 20
+      # The time delay to automatically delete files, measured in minutes. If you are running a public server, this should be a low number to prevent possibly-malicious content from remaining accessible.
+      IMGSHARE_AUTODELETE_TIME: 2
+      # If this is set to `TRUE`, a permanent copy of every upload will be stored in the `storage` folder, after all post-upload processing is complete.
+      IMAGESHARE_PERMANENT: TRUE
+      # Uncomment the below line to set a web domain for the ImageShare server, used in generating QR codes, image shortlinks, and other functions. Otherwise, ImageShare will use the IP address/hostname from the connected client, such as "localhost".
+      #IMGSHARE_DOMAIN: yourdomain.com
+      # Uncomment the below line to enable Plausible Analytics, and then replace the domain with the one in your Plausible dashboard.
+      #IMGSHARE_PLAUSIBLE: yourdomain.com
+      # Uncomment the below line to enable Imgur upload support, and then replace the string with your Imgur client ID.
+      #IMGSHARE_IMGUR_KEY: yourclientidgoeshere
+    # Uncomment the below line for permanent uploads to appear in the host file system
+    #volumes: [ "./uploads:/app/uploads"]
