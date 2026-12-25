@@ -1,90 +1,88 @@
 # Running ImageShare in Production
 
-ImageShare uses two Docker Compose configurations, found in the root directory of this repository:
+This guide explains how to set up ImageShare for a production environment, with [NPMplus](https://github.com/ZoeyVid/NPMPlus) as the reverse proxy, and both ImageShare and NPMPlus running with [Docker Compose](https://docs.docker.com/compose/).
 
-- **docker-compose.yml**: This is intended for development work or running a server without SSL (or before SSL is available).
-- **docker-compose-prod.yml**: This is intended for use on servers, with full support for HTTPS/SSL.
+You need a server with Docker and Docker Compose installed. The public ImageShare server is an Ubuntu VPS with [Docker's repository added](https://docs.docker.com/compose/install/linux/).
 
-Setting up ImageShare on a production server involves using the `docker-compose` config first, then switching to `docker-compose-prod` after Certbot has successfully obtained a certificate.
+You also need a web doman to use for public access. If you want to retain compatibility with legacy web browsers, you may need to use an old top-level domain (e.g. `.com` or `.net`) instead of newer TLDs.
 
-### Initial setup
+## Reverse proxy setup
 
-You need a server with Docker and Docker Compose installed. I used the [pre-configured Docker droplet from DigitalOcean](https://marketplace.digitalocean.com/apps/docker). Clone the ImageShare repository on your server, if you haven't already:
+**If you already have NPMplus or another reverse proxy configured, you can skip this. Just make sure HTTPS is not forced for the domain used for ImageShare.**
 
-```shell
-git clone https://github.com/corbindavenport/imageshare.git
-cd imageshare
-```
+NPMplus uses port `81` on the server's IP address or hostname by default. Make sure to allow that port on your firewall, or change that setting in the compose file.
 
-You need a web doman to use for public access. If you want to retain compatibility with legacy web browsers, you may need to use an old top-level domain (e.g. `.com` or `.net`) instead of newer TLDs.
+Make sure your domain's DNS settings are pointing to your server, like this:
 
-Create a new plain text file in the root directory (same folder as this readme) called `.env` to store your settings. The only required settings are the domain and the file size limit on uploads (in megabytes). However, specifying a privacy policy page is recommended.
-
-```shell
-IMGSHARE_DOMAIN=yourwebsitegoeshere.com
-IMGSHARE_UPLOAD_LIMIT=20
-IMGSHARE_PRIVACY_URL="https://www.example.com/privacy/"
-```
-
-If there isn't a `IMGSHARE_PRIVACY_URL` defined, ImageShare will display a message that the server administrator has not set a privacy policy.
-
-Next, set the DNS settings for your domain like this:
-
-| Type  | Host  | Value                                                       |
-| ----- | ----- | ----------------------------------------------------------- |
-| A     | @     | Your server IP address, like `165.20.200.20`                |
+| Type  | Host  | Value                                                              |
+| ----- | ----- | ------------------------------------------------------------------ |
+| A     | @     | Your server IP address, like `165.20.200.20`                       |
 | CNAME | www   | Your domain without the `www` part, like `yourwebsitegoeshere.com` |
 
-Then start the regular ImageShare server:
+Create a new directory in your home for NPMplus and switch to it:
 
 ```shell
-docker compose -f docker-compose.yml up
+mkdir ~/npmplus
+cd ~/npmplus
 ```
 
-ImageShare should now be running at the server's IP address. It will automatically run Certbot to create the certificate, and you will see a confirmation message if it worked. If it didn't work (e.g. if your DNS configuration wasn't fully applied yet), you can either restart the ImageShare server or just restart the Certbot container:
+Download the [Docker Compose file from NPMPlus](https://raw.githubusercontent.com/ZoeyVid/NPMplus/refs/heads/develop/compose.yaml):
 
 ```shell
-docker compose restart certbot
+curl -o compose.yaml "https://raw.githubusercontent.com/ZoeyVid/NPMplus/refs/heads/develop/compose.yaml"
 ```
 
-Once you have your certificate, shut down the default server and start up the production server:
+Open the `compose.yaml` file in a text editor, like Nano:
 
 ```shell
+nano compose.yaml
+```
+
+In the `environment` section, change `"TZ=your-timezone"` to match your timezone, then save and exit the file.
+
+Next, start NPMplus in detached mode:
+
+```
+docker compose up -d
+```
+
+In your web browser, navigate to your server's IP address on port 81 (like `http://50.120.50.100:81`) to open the NPMplus control panel, and create an account.
+
+Next, click the **Certificates** tab and click **Add Certificate** > **Certbot via HTTP**. Type your domain in the text field, and click **Save**. This will create the HTTPS certificate.
+
+![Certbot setup](img/certbot-setup.png)
+
+Next, go to **Hosts** > **Proxy Hosts** and click **Add Proxy Host**. Set the domain name to your domain, the scheme to `http://`, the forward domain to `127.0.0.1` (the localhost), and the forward port to `8080`.
+
+![Proxy host setup](img/proxy-setup-1.png)
+
+Click the **TLS** tab and set the **TLS Certificate** to the certificate you just made for your domain. Make sure **Force HTTPS** is not enabled, or older browsers won't be able to connect.
+
+![Proxy host setup](img/proxy-setup-2.png)
+
+Click the **Save** button to save your changes. You now have NPMPlus set up as a reverse proxy, awaiting connections to ImageShare.
+
+Make sure to update NPMplus occasionally by switching to its directory and restarting the container, which will temporarily break web traffic:
+
+```shell
+cd ~/npmplus
 docker compose down
-docker compose -f docker-compose-prod.yml up
+docker compose up
 ```
 
-Your ImageShare server should now be accessible over both HTTP and HTTPS connections. Keep in mind that the HTTP version will not automatically redirect to HTTPS. Some modern browsers will switch to HTTPS automatically, but otherwise, you will need to type `https://` in the URL to use the secure version.
+Check out the [NPMplus README](https://github.com/ZoeyVid/NPMPlus?tab=readme-ov-file) for more information.
 
-### Auto-renew certificate
+## ImageShare setup
 
-You can automate the certificate renewal so SSL continues to work without manual renewals. On Linux systems, create a crontab like this:
+Create a new directory in your home for ImageShare and switch to it:
 
 ```shell
-crontab -e
+mkdir ~/imageshare
+cd ~/imageshare
 ```
 
-Add the following line to the end of the file, replacing the path to the compose file with the correct path. This runs the certbot renew command each day at 3 AM to check if a certificate must be renewed:
+**TO DO: Docker Compose setup instructions**
 
-```shell
-0 3 * * * /usr/bin/docker compose -f /home/exampleuser/imageshare/docker-compose-prod.yml run --rm certbot renew
-```
+## Updating ImageShare
 
-You also need to add a line for restarting the server to apply changes. This is an example that restarts the web server service each Tuesday at 4 AM, in case there is a new certificate:
-
-```shell
-0 4 * * 2 /usr/bin/docker compose -f /home/exampleuser/imageshare/docker-compose-prod.yml restart webserver
-```
-
-The core ImageShare server continues running during the restart command, with uploads remaining in place until their expiry time. The web server service is only the Nginx reverse proxy.
-
-### Updating ImageShare
-
-To apply new changes, such as edited config files or a new version pulled from GitHub, shut down the containers and start them with `--build`, like this:
-
-```shell
-docker compose down
-docker compose -f docker-compose.yml up --build
-```
-
-If you're using the production application, replace `docker-compose.yml` with `docker-compose-prod.yml`.
+**TO DO**

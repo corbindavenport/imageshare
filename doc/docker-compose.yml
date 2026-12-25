@@ -22,4 +22,4 @@ services:
       # Uncomment the below line to enable Imgur upload support, and then replace the string with your Imgur client ID.
       #IMGSHARE_IMGUR_KEY: yourclientidgoeshere
     # Uncomment the below line for uploads to appear in the host file system
-    volumes: [ "./uploads:/app/uploads"]
+    #volumes: [ "./uploads:/app/uploads"]
