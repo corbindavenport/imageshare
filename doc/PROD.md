@@ -21,12 +21,12 @@ You need a web doman to use for public access. If you want to retain compatibili
 Create a new plain text file in the root directory (same folder as this readme) called `.env` to store your settings. The only required settings are the domain and the file size limit on uploads (in megabytes). However, specifying a privacy policy page is recommended.
 
 ```shell
-DOMAIN=yourwebsitegoeshere.com
-UPLOAD_LIMIT=20
-PRIVACY_POLICY="https://www.example.com/privacy/"
+IMGSHARE_DOMAIN=yourwebsitegoeshere.com
+IMGSHARE_UPLOAD_LIMIT=20
+IMGSHARE_PRIVACY_URL="https://www.example.com/privacy/"
 ```
 
-If there isn't a `PRIVACY_POLICY` defined, ImageShare will display a message that the server administrator has not set a privacy policy.
+If there isn't a `IMGSHARE_PRIVACY_URL` defined, ImageShare will display a message that the server administrator has not set a privacy policy.
 
 Next, set the DNS settings for your domain like this:
 

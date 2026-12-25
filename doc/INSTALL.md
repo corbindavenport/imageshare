@@ -53,7 +53,7 @@ In the popup that opened, expand the Optional settings section, and set these va
 
 - **Container Name:** You can leave it blank, or set it to "imageshare".
 - **Ports:** Set the "Host port" to `8080` or another available port.
-- **Environment variables:** `UPLOAD_LIMIT` for the first variable, and `20` for its value. This will set the upload limit to 20 MB, but you can set it higher if you want. Check the [settings documentation](SETTINGS.md) for a full list of options.
+- **Environment variables:** `IMGSHARE_UPLOAD_LIMIT` for the first variable, and `20` for its value. This will set the upload limit to 20 MB, but you can set it higher if you want. Check the [settings documentation](SETTINGS.md) for a full list of options.
 
 Finally, click the "Run" button to start the container.
 
@@ -68,7 +68,7 @@ You can stop the server by clicking the Stop ⏹️ button in Docker Desktop. To
 If you have the [Docker Engine](https://docs.docker.com/engine/install/) installed, you can run ImageShare like this:
 
 ```bash
-docker run -p 8080:80 --env UPLOAD_LIMIT=20 docker.io/corbindavenport/imageshare:latest
+docker run -p 8080:80 --env IMGSHARE_UPLOAD_LIMIT=20 docker.io/corbindavenport/imageshare:latest
 ```
 
 ImageShare will be accessible at `http://localhost:8080` in your computer's web browser, and other devices on your network can open it by replacing `localhost` with your computer's local IP address. 
@@ -94,7 +94,7 @@ container registry login --username <USERNAME> docker.io
 Then you can download and run ImageShare with the `container run` command.
 
 ```shell
-container run -p 8080:80 --env UPLOAD_LIMIT=20 docker.io/corbindavenport/imageshare:latest
+container run -p 8080:80 --env IMGSHARE_UPLOAD_LIMIT=20 docker.io/corbindavenport/imageshare:latest
 ```
 
 ImageShare will be accessible at `http://localhost:8080` in your computer's web browser, and other devices on your network can open it by replacing `localhost` with your Mac's local IP address. 
@@ -129,9 +129,9 @@ npm install --ignore-scripts
 Create a `.env` text file in the root directory (same place as `Dockerfile`) to store your settings. For example, this will set the autodelete to five minutes, allow files up to 50 MB, and run the server on port `8080`:
 
 ```
-AUTODELETE_TIME=5
-UPLOAD_LIMIT=50
-IMAGESHARE_PORT=8080
+IMGSHARE_AUTODELETE_TIME=5
+IMGSHARE_UPLOAD_LIMIT=50
+IMGSHARE_PORT=8080
 ```
 
 If you don't have a `.env` file, the Node runtime will try to read the settings from your system's environment variables.

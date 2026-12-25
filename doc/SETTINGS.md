@@ -4,21 +4,21 @@ This is a complete list of configuration options in ImageShare with the `.env` f
 
 | Setting | Example Value | Description |
 | ------- | ------------- | ----------- |
-| `IMAGESHARE_PORT` | `8080` | The port to use for the web server. If you are running ImageShare in a container, you can just leave it at the default port `80` and map it to another port in your container engine. |
-| `IMAGESHARE_PROTOCOL` | `https` | The protocol to use for links to uploads. This should be `http` if the server is running without an SSL certificate, or `https` if the server has an SSL certificate. |
-| `DOMAIN` | `yourdomain.com` | The web domain for the ImageShare server, used in generating QR codes, image shortlinks, and other functions. If left blank, ImageShare will use the IP address from the connected client. For example, the shortlink might look like `http://192.168.50.28/i/559e5`. |
-| `PLAUSIBLE_DOMAIN` | `yourdomain.com` | The domain used for Plausible Analytics, the feature is turned off if the setting isn't defined. See the [Plausible Analytics section](#enable-plausible-analytics) for more information. |
-| `UPLOAD_LIMIT` | `20` | The file size limit for uploads, measured in Megabytes. |
-| `AUTODELETE_TIME` | `2` | The time delay to automatically delete files, measured in minutes. If you are running a public server, this should be a low number to prevent possibly-malicious content from remaining accessible for too long. |
+| `IMGSHARE_PORT` | `8080` | The port to use for the web server. If you are running ImageShare in a container, you can just leave it at the default port `80` and map it to another port in your container engine. |
+| `IMGSHARE_PROTOCOL` | `https` | The protocol to use for links to uploads. This should be `http` if the server is running without an SSL certificate, or `https` if the server has an SSL certificate. |
+| `IMGSHARE_DOMAIN` | `yourdomain.com` | The web domain for the ImageShare server, used in generating QR codes, image shortlinks, and other functions. If left blank, ImageShare will use the IP address from the connected client. For example, the shortlink might look like `http://192.168.50.28/i/559e5`. |
+| `IMGSHARE_PLAUSIBLE` | `yourdomain.com` | The domain used for Plausible Analytics, the feature is turned off if the setting isn't defined. See the [Plausible Analytics section](#enable-plausible-analytics) for more information. |
+| `IMGSHARE_UPLOAD_LIMIT` | `20` | The file size limit for uploads, measured in Megabytes. |
+| `IMGSHARE_AUTODELETE_TIME` | `2` | The time delay to automatically delete files, measured in minutes. If you are running a public server, this should be a low number to prevent possibly-malicious content from remaining accessible for too long. |
 | `IMAGESHARE_PERMANENT` | `TRUE` | If this is set to `TRUE`, a permanent copy of every upload will be stored in the `storage` folder, after all post-upload processing is complete. For example, you could have a photo backup/cloud storage service watching the folder for new uploads, or set the folder as an FTP or SMB mount. |
-| `IMGUR_KEY` | `740273babac99b0` | This enables Imgur API upload support. See the [Imgur section](#enable-imgur-support) for more information. |
+| `IMGSHARE_IMGUR_KEY` | `740273babac99b0` | This enables Imgur API upload support. See the [Imgur section](#enable-imgur-support) for more information. |
 
 This is a sample `.env` file for a production server with Plausible Analytics enabled:
 
 ```ini
-DOMAIN=myimageshare.com
-PLAUSIBLE_DOMAIN=myimageshare.com
-UPLOAD_LIMIT=5
+IMGSHARE_DOMAIN=myimageshare.com
+IMGSHARE_PLAUSIBLE=myimageshare.com
+IMGSHARE_UPLOAD_LIMIT=5
 ```
 
 ## Enable Plausible Analytics
@@ -38,7 +38,7 @@ Next, open the Custom Properties page, and create a new property called "Upload 
 Next, add the Plausible domain to your server `.env` file like this:
 
 ```ini
-PLAUSIBLE_DOMAIN=yourdomain.com
+IMGSHARE_PLAUSIBLE=yourdomain.com
 ```
 
 Finally, apply your settings by restarting the server. If you're running the production server, replace `docker-compose.yml` with `docker-compose-prod.yml` in the below example.
@@ -65,7 +65,7 @@ To start, visit the [add client page](https://api.imgur.com/oauth2/addclient) on
 Imgur will give you a Client ID and a Client Secret. Next, add the Imgur client ID to your server `.env` file like this:
 
 ```ini
-IMGUR_KEY=client-id-here
+IMGSHARE_IMGUR_KEY=client-id-here
 ```
 
 Finally, apply your settings by restarting the server. If you're running the production server, replace `docker-compose.yml` with `docker-compose-prod.yml` in the below example.

@@ -15,25 +15,25 @@ const app = express();
 app.set("views", path.resolve(import.meta.dirname, "./views"));
 app.set("view engine", "ejs");
 // Port for the web server
-const webPort = (parseInt(process.env.IMAGESHARE_PORT, 10) || 80);
+const webPort = (parseInt(process.env.IMGSHARE_PORT, 10) || 80);
 // Protocol to use for file download links and other elements
-const webProtocol = (process.env.IMAGESHARE_PROTOCOL || "http").toLowerCase();
+const webProtocol = (process.env.IMGSHARE_PROTOCOL || "http").toLowerCase();
 // Domain used for the web server and uploaded file URLs
-const webDomain = process.env.DOMAIN;
+const webDomain = process.env.IMGSHARE_DOMAIN;
 // Domain used for Plausible analytics
-const plausibleDomain = process.env.PLAUSIBLE_DOMAIN;
+const plausibleDomain = process.env.IMGSHARE_PLAUSIBLE;
 // File size limit for uploads in MB, default is 20 MB
-const uploadLimit = (parseInt(process.env.UPLOAD_LIMIT, 10) || 20);
+const uploadLimit = (parseInt(process.env.IMGSHARE_UPLOAD_LIMIT, 10) || 20);
 // Setting for saving a permanent copy of all uploaded files\
 const savePermanentFiles = (process.env.IMAGESHARE_PERMANENT === 'true' || process.env.IMAGESHARE_PERMANENT === 'TRUE');
 // Time delay for automatically deleting files, in minutes, default is 2 minutes
-const deleteDelay = (parseInt(process.env.AUTODELETE_TIME, 10) || 2);
+const deleteDelay = (parseInt(process.env.IMGSHARE_AUTODELETE_TIME, 10) || 2);
 // Default name for file uploads
 const defaultFileTitle = 'ImageShare Upload';
 // Privacy statement
-const privacyUrl = process.env.PRIVACY_POLICY;
+const privacyUrl = process.env.IMGSHARE_PRIVACY_URL;
 // Imgur API client ID
-const imgurClientId = process.env.IMGUR_KEY;
+const imgurClientId = process.env.IMGSHARE_IMGUR_KEY;
 
 // Paths to primary directories
 const publicDir = path.resolve(import.meta.dirname, '../public');

@@ -18,7 +18,7 @@ This runs the container on port `8080` with no settings configured:
 docker run -p 8080:80 imageshare-test
 ```
 
-This runs the container on port `8080` with settings from a local `.env` file (unless another port is specified in `IMAGESHARE_PORT`) and the temporary uploads directory mounted:
+This runs the container on port `8080` with settings from a local `.env` file (unless another port is specified in `IMGSHARE_PORT`) and the temporary uploads directory mounted:
 
 ```shell
 docker run -p 8080:80 --env-file ./.env --volume ./uploads:/app/uploads imageshare-test
