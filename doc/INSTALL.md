@@ -15,10 +15,10 @@ mkdir ~/imageshare
 cd ~/imageshare
 ```
 
-Next, download the [Docker Compose example file](https://raw.githubusercontent.com/corbindavenport/imageshare/refs/heads/main/doc/docker-compose.yaml) with the `curl` command:
+Next, download the [Docker Compose example file](https://raw.githubusercontent.com/corbindavenport/imageshare/refs/heads/main/doc/docker-compose.yml) with the `curl` command:
 
 ```shell
-curl "https://raw.githubusercontent.com/corbindavenport/imageshare/refs/heads/main/doc/docker-compose.yaml" -o docker-compose.yaml
+curl "https://raw.githubusercontent.com/corbindavenport/imageshare/refs/heads/main/doc/docker-compose.yml" -o docker-compose.yml
 ```
 
 You can open the file in your preferred text editor to change any options. The default exposed port is `8080`. For more details on how to use the environment variables, see the [settings documentation](SETTINGS.md).
@@ -29,7 +29,7 @@ Start the container with this command:
 docker compose up
 ```
 
-ImageShare will be accessible at `http://localhost:8080` in your computer's web browser (unless you changed the port). Other devices on your network can open it by replacing `localhost` with your computer's local IP address.
+ImageShare will be accessible at `http://localhost:8080` in your computer's web browser, unless you changed the port. Other devices on your network can open it by replacing `localhost` with your computer's local IP address.
 
 To shut down the container, run this command:
 
@@ -53,7 +53,7 @@ In the popup that opened, expand the Optional settings section, and set these va
 
 - **Container Name:** You can leave it blank, or set it to "imageshare".
 - **Ports:** Set the "Host port" to `8080` or another available port.
-- **Environment variables:** `IMGSHARE_UPLOAD_LIMIT` for the first variable, and `20` for its value. This will set the upload limit to 20 MB, but you can set it higher if you want. Check the [settings documentation](SETTINGS.md) for a full list of options.
+- **Environment variables:** `IMGSHARE_UPLOAD_LIMIT` for the first variable, and `50` for its value. This will set the upload limit to 50 MB, but you can set it higher or lower you want. Check the [settings documentation](SETTINGS.md) for a full list of options.
 
 Finally, click the "Run" button to start the container.
 
